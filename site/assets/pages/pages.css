@@ -30,3 +30,12 @@
 .brand-name--studio{letter-spacing:.32em;font-weight:400}
 .brand-name--studio small{letter-spacing:.42em;font-size:.62em;margin-left:.2em;opacity:.7;font-weight:400}
 .brand-name--studio{white-space:nowrap;display:inline-flex;align-items:baseline}.brand-name--studio small{display:inline!important;margin-top:0!important}
+
+/* Brandbook v7 · harmonia (04/12/2026): títulos Poppins 500 (o 700/800 pesa ao lado do traço fino do gato),
+   rótulos 400, marca MAYAA STUDIO com o selo do gato. !important porque theme.css fixa os pesos por tag. */
+h1,h2,h3,.display,.display .it{font-weight:500!important}
+.brand,.brand-name{font-weight:400!important}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand-selo{width:30px;height:30px;flex:none}
+.brand-name--studio{letter-spacing:.32em;white-space:nowrap;display:inline-flex;align-items:baseline}
+.brand-name--studio small{display:inline!important;margin:0 0 0 .2em!important;font-size:.62em;letter-spacing:.42em;opacity:.7;font-weight:400}

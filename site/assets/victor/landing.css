@@ -45,8 +45,3 @@ html:not(.js) .language,html:not(.js) .menu-button{display:none}
 .commerce-path p{margin-top:12px;font-size:16px;line-height:1.65}
 .commerce-path .text-link{margin-top:16px;font-size:14px;gap:12px}
 @media(max-width:600px){#servicos{padding-block:64px 32px}.clients-section{padding-top:32px}.client-grid--selection{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* MAYAA STUDIO (v7, 04/12/2026): marca inteira em caixa alta espaçada */
-.brand-name--studio{letter-spacing:.32em;font-weight:400}
-.brand-name--studio small{letter-spacing:.42em;font-size:.62em;margin-left:.2em;opacity:.7;font-weight:400}
-.brand-name--studio{white-space:nowrap;display:inline-flex;align-items:baseline}.brand-name--studio small{display:inline!important;margin-top:0!important}

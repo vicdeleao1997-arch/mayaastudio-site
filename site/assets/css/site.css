@@ -271,3 +271,30 @@ main{position:relative;z-index:1}
 .tri__card:hover,.dash__card:hover{box-shadow:0 30px 70px rgba(20,20,23,.12)}
 html.gl-hover{cursor:pointer}
 @media (prefers-reduced-motion: reduce){.btn:active{scale:1}}
+
+/* ===== Brandbook v7 · harmonia do site (04/12/2026) =====
+   títulos Poppins 500 · rótulos 400 caixa alta 0,3em · linha 1,5px · sombra leve ·
+   formas = círculo e anel aberto do selo (sem quadrado do M antigo) · laranja só em CTA, número e ponto */
+.h2,.h3,.hero__title,.finale__title,.tri__card h3,.stack__card h3,.foot__h{font-weight:500}
+.stat b{font-weight:500}
+.eyebrow,.stack__tag,.num{font-weight:400;letter-spacing:.3em}
+.stack__tag{color:var(--orange-deep)}
+.brand{font-weight:400}
+.dash__logo{background:var(--paper);border-radius:50%}
+.dash__logo img{display:block;width:22px;height:22px}
+/* fundos fora da paleta → tokens */
+.row-card{background:var(--graphite);border:1.5px solid rgba(255,255,255,.08)}
+.tri__art{background:radial-gradient(80% 60% at 50% 80%,var(--graphite),var(--ink));border-width:1.5px}
+.row-card__art{background:radial-gradient(100% 90% at 70% 30%,var(--peach,#FFB48A) 0%,var(--orange) 38%,var(--orange-deep) 78%,var(--ink) 100%)}
+/* formas: quadrado arredondado → círculo / anel aberto (eco do selo) */
+.orb,.orb__rim,.disc,.art-stack span{border-radius:50%}
+.art-rings span{border-radius:50%;border-width:1.5px;border-right-color:transparent;box-shadow:none}
+.art-rings span::after{content:"";position:absolute;right:12%;bottom:12%;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 14px rgba(255,106,26,.8)}
+/* linha 1,5 px nas superfícies claras */
+.glass,.stat--solid{border:1.5px solid rgba(255,255,255,.85)}
+.tri__card{border-radius:var(--r-lg)}
+/* sombra leve, nunca pesada */
+.dash{box-shadow:0 1px 2px rgba(20,20,23,.06),0 24px 60px rgba(20,20,23,.14)}
+.stat--solid{box-shadow:0 1px 2px rgba(20,20,23,.04),0 24px 60px rgba(20,20,23,.08)}
+.tri__card:hover,.dash__card:hover{box-shadow:0 20px 50px rgba(20,20,23,.08)}
+.about__photo{box-shadow:0 0 0 1.5px rgba(255,255,255,.08),0 30px 80px rgba(255,106,26,.12)}
