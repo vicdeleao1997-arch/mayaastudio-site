@@ -1,10 +1,12 @@
-// Palco 3D: quadrados de vidro laranja (o quadrado do monograma MAYAA) que acompanham a rolagem.
+// Palco 3D: o selo do gato da MAYAA STUDIO em vidro laranja, com uma lua que gira no anel aberto.
+// O desenho do gato é o selo original (assets/img/selo-gato.svg), extrudado sem alterar o traço.
 // Sem colisão por construção: cada peça ocupa uma esfera própria que nunca cruza a de outra.
 // Peças só giram em torno do próprio centro; o grupo inteiro se move como um corpo rígido.
 // Se o WebGL falhar, fica o fundo em CSS.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
@@ -51,20 +53,34 @@ const key = new THREE.DirectionalLight(0xffffff, 2); key.position.set(-4, 6, 6);
 const rim = new THREE.PointLight(0xffb48a, 90, 30); rim.position.set(5, -3, 4); scene.add(rim);
 const back = new THREE.PointLight(0xffffff, 50, 25); back.position.set(-5, 3, -4); scene.add(back);
 
-// a peça: quadrado de cantos arredondados, proporção do quadrado laranja do monograma (raio 1/8 do lado)
-const SIDE = 2, DEPTH = .34;
-const geo = new RoundedBoxGeometry(SIDE, SIDE, DEPTH, small ? 4 : 6, .25);
+// a peça: o selo do gato (diâmetro 2, igual ao lado do antigo quadrado) + uma lua que orbita o anel
+const SIDE = 2, DEPTH = .16;
+const svgText = await fetch('/assets/img/selo-gato.svg').then(r => r.text());
+const data = new SVGLoader().parse(svgText);
+const shapes = data.paths.flatMap(p => SVGLoader.createShapes(p));
+const raw = new THREE.ExtrudeGeometry(shapes, { depth: 45, curveSegments: small ? 2 : 4, bevelEnabled: true, bevelThickness: 6, bevelSize: 1.5, bevelSegments: small ? 1 : 2 });
+raw.computeBoundingBox();
+const bb = raw.boundingBox, ctr = new THREE.Vector3(), size = new THREE.Vector3();
+bb.getCenter(ctr); bb.getSize(size);
+const k = SIDE / Math.max(size.x, size.y);
+raw.translate(-ctr.x, -ctr.y, -ctr.z); raw.scale(k, -k, (DEPTH / size.z));   // SVG tem y para baixo
+raw.computeVertexNormals();
+const geo = raw;
+const RING = SIDE / 2 * .972;           // raio do anel (eixo do traço), medido no selo original
+const MOON_R = small ? .085 : .095;
+const moonGeo = new THREE.SphereGeometry(MOON_R, 32, 16);
 const glass = new THREE.MeshPhysicalMaterial({
-  color: new THREE.Color('#FF7A2E'), metalness: 0, roughness: .07,
-  transmission: 1, thickness: 1.1, ior: 1.5,
-  attenuationColor: new THREE.Color('#FF6A1A'), attenuationDistance: 1.4,
+  color: new THREE.Color('#FF7A2E'), metalness: 0, roughness: .14,
+  transmission: .55, thickness: .5, ior: 1.5,
+  attenuationColor: new THREE.Color('#FF6A1A'), attenuationDistance: .8,
   clearcoat: 1, clearcoatRoughness: .04, iridescence: .2, iridescenceIOR: 1.3,
-  envMapIntensity: 2, specularIntensity: 1
+  envMapIntensity: 2, specularIntensity: 1, side: THREE.DoubleSide
 });
-// raio da esfera que envolve a peça em qualquer rotação
-const HALF_DIAG = Math.hypot(SIDE / 2, SIDE / 2, DEPTH / 2);
+const moonMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#F6F6F8'), roughness: .25, clearcoat: 1, clearcoatRoughness: .1, sheen: .6, sheenColor: new THREE.Color('#FFB48A'), envMapIntensity: 1.6 });
+// raio da esfera que envolve a peça (selo + lua) em qualquer rotação
+const HALF_DIAG = Math.hypot(SIDE / 2 + MOON_R, DEPTH / 2 + MOON_R);
 const BOB = .1;          // flutuação vertical máxima de cada peça
-const GAP = .18;         // folga extra entre esferas
+const GAP = .3;          // folga extra entre esferas
 
 // sorteio determinístico (sempre o mesmo arranjo)
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -81,7 +97,7 @@ function layout(count, seed) {
   }
   return out;
 }
-const slots = layout(small ? 5 : 8, 20261115);
+const slots = layout(small ? 4 : 5, 20261204);
 
 // conferência: nenhuma esfera cruza outra (aparece no console se algo mudar no arranjo)
 let minGap = Infinity;
@@ -92,12 +108,14 @@ M.minGap = +minGap.toFixed(3); M.pieces = slots.length;
 
 const group = new THREE.Group(); scene.add(group);
 const pieces = slots.map((o, i) => {
-  const m = new THREE.Mesh(geo, glass);
+  const m = new THREE.Group();
+  m.add(new THREE.Mesh(geo, glass));
+  const moon = new THREE.Mesh(moonGeo, moonMat); m.add(moon);
   m.scale.setScalar(o.s);
   m.position.copy(o.p);
   group.add(m);
-  // face voltada para a câmera: oscila no máximo ~35°, gira livre só no próprio plano
-  return { m, home: o.p.clone(), base: new THREE.Vector3((i % 3 - 1) * .25, (i % 4 - 1.5) * .2, i * .7), spinZ: (i % 2 ? 1 : -1) * (.08 + (i % 3) * .04), phase: i * 1.3 };
+  // o gato fica de frente (oscila no máximo ~25°); quem gira é a lua, no plano do anel
+  return { m, moon, home: o.p.clone(), base: new THREE.Vector3((i % 3 - 1) * .12, (i % 4 - 1.5) * .1, 0), orbit: (i % 2 ? 1 : -1) * (.45 + (i % 3) * .12), phase: i * 1.3 };
 });
 
 // pose do grupo por seção (corpo rígido: só posição, giro e escala uniforme)
@@ -114,7 +132,7 @@ const cur = { ...POSES.hero };
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bokeh = new BokehPass(scene, camera, { focus: 12, aperture: small ? .0015 : .003, maxblur: small ? .006 : .011 });
+const bokeh = new BokehPass(scene, camera, { focus: 12, aperture: small ? .001 : .0018, maxblur: small ? .004 : .007 });
 composer.addPass(bokeh);
 composer.addPass(new OutputPass());
 
@@ -152,9 +170,12 @@ function frame() {
   for (const c of pieces) {
     c.m.position.set(c.home.x, c.home.y + (M.reduce ? 0 : Math.sin(t * .6 + c.phase) * BOB), c.home.z);
     const w = M.reduce ? 0 : 1;
-    c.m.rotation.x = c.base.x + w * Math.sin(t * .35 + c.phase) * .45;
-    c.m.rotation.y = c.base.y + w * Math.sin(t * .28 + c.phase * 1.7) * .55 - group.rotation.y * .85;
-    c.m.rotation.z = c.base.z + w * t * c.spinZ;
+    c.m.rotation.x = c.base.x + w * Math.sin(t * .35 + c.phase) * .22;
+    c.m.rotation.y = c.base.y + w * Math.sin(t * .28 + c.phase * 1.7) * .28 - group.rotation.y * .9;
+    c.m.rotation.z = 0;
+    // lua: corre pelo anel; no reduce fica parada na abertura do selo (canto inferior direito)
+    const a = M.reduce ? -.70 : c.phase + t * c.orbit;
+    c.moon.position.set(Math.cos(a) * RING, Math.sin(a) * RING, Math.sin(a * 2) * .05);
   }
   camera.position.x = lerp(camera.position.x, mouse.x * .6, .05);
   camera.position.y = lerp(camera.position.y, -mouse.y * .4, .05);

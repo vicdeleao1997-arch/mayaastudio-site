@@ -238,3 +238,14 @@ main{position:relative;z-index:1}
 }
 
 @media (prefers-reduced-motion:no-preference){.js [data-reveal],.js [data-split]{visibility:hidden}}
+
+/* MAYAA STUDIO (v7, 04/12/2026): selo do gato original + nome inteiro */
+.brand__selo{width:34px;height:34px;color:inherit}
+.nav.on-dark-bg .brand__selo{filter:invert(1)}
+.brand__studio{font-weight:400;letter-spacing:.32em;font-size:.95rem}
+.brand__studio small{font-size:.62rem;letter-spacing:.42em;opacity:.7;margin-left:.15em}
+.foot__brand--studio{letter-spacing:.32em;font-weight:400}
+.foot__brand--studio small{font-size:.62em;letter-spacing:.42em;opacity:.7}
+.brand .brand__studio small{display:inline}
+.brand__studio{white-space:nowrap}
+@media(max-width:560px){.brand__studio{letter-spacing:.16em;font-size:.74rem}.brand__studio small{display:inline!important;font-size:.5rem;letter-spacing:.22em}.nav .btn{white-space:nowrap}}

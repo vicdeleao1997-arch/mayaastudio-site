@@ -18,3 +18,8 @@ html:not(.js) .language,html:not(.js) .menu-button{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal.is-pending{opacity:1;transform:none}.button:hover,.work-link:hover .work-image>img,.work-feature:hover img{transform:none}}
 
 .founder-portrait>picture{display:block;flex:1;min-height:0}.founder-portrait>picture>img{height:100%;min-height:470px}@media(min-width:1600px){.founder-portrait>picture>img{min-height:520px}}@media(max-width:1100px){.founder-portrait>picture>img{min-height:420px}}@media(max-width:860px){.founder-portrait>picture>img{min-height:380px}}@media(max-width:600px){.founder-portrait>picture{flex:none;height:380px}.founder-portrait>picture>img{min-height:0;height:100%}}@media(max-width:360px){.founder-portrait>picture{height:330px}}
+
+/* MAYAA STUDIO (v7, 04/12/2026): marca inteira em caixa alta espaçada */
+.brand-name--studio{letter-spacing:.32em;font-weight:400}
+.brand-name--studio small{letter-spacing:.42em;font-size:.62em;margin-left:.2em;opacity:.7;font-weight:400}
+.brand-name--studio{white-space:nowrap;display:inline-flex;align-items:baseline}.brand-name--studio small{display:inline!important;margin-top:0!important}
