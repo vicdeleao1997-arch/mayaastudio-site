@@ -249,3 +249,25 @@ main{position:relative;z-index:1}
 .brand .brand__studio small{display:inline}
 .brand__studio{white-space:nowrap}
 @media(max-width:560px){.brand__studio{letter-spacing:.16em;font-size:.74rem}.brand__studio small{display:inline!important;font-size:.5rem;letter-spacing:.22em}.nav .btn{white-space:nowrap}}
+
+/* ===== v7 · reativo e luminoso (estilo Apple) ===== */
+.glass{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(20,20,23,.04),0 24px 60px rgba(20,20,23,.08)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(20,20,23,.12)}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 32px rgba(255,106,26,.28),0 0 0 4px rgba(255,106,26,.08)}
+.btn:active{scale:.97}
+.btn__dot{box-shadow:0 0 0 0 rgba(255,106,26,.5),0 0 12px rgba(255,106,26,.55)}
+.btn:hover .btn__dot{box-shadow:0 0 0 6px rgba(255,106,26,.14),0 0 18px rgba(255,106,26,.8)}
+.rx-lit:not(.stack__card){position:relative}.rx-lit{isolation:isolate}
+.is-reactive .rx-lit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .45s var(--ease);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),rgba(255,180,138,.14) 35%,transparent 62%);mix-blend-mode:soft-light}
+.is-reactive .rx-lit:hover::after{opacity:1}
+.is-reactive .dark .rx-lit::after,.is-reactive .row-card.rx-lit::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),rgba(255,106,26,.1) 40%,transparent 65%);mix-blend-mode:screen}
+.is-reactive .rx-lit::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;opacity:0;transition:opacity .45s var(--ease);
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,138,69,.9),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.is-reactive .rx-lit:hover::before{opacity:1}
+.is-reactive .btn.rx-lit::before{display:none}
+.tri__card,.row-card,.dash__card{transition:box-shadow .5s var(--ease)}
+.tri__card:hover,.dash__card:hover{box-shadow:0 30px 70px rgba(20,20,23,.12)}
+html.gl-hover{cursor:pointer}
+@media (prefers-reduced-motion: reduce){.btn:active{scale:1}}
