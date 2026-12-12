@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /_arquivado/
 
 Sitemap: https://mayaastudio.com.br/sitemap.xml
