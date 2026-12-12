@@ -1,0 +1,121 @@
+/* MAYAA · blocos novos de 12/12/2026 (conversa de exemplo, áreas, método, caminhos, raio-X).
+   Usa os tokens do site.css; não troca fonte nem cor da marca. */
+
+/* ---------- conversa de WhatsApp de exemplo ---------- */
+.chat{margin:0;border-radius:var(--r-lg);overflow:hidden;background:#EFEAE2;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 24px 60px rgba(20,20,23,.10);max-width:560px;width:100%;justify-self:end}
+.chat__top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--graphite);color:var(--paper)}
+.chat__avatar{width:36px;height:36px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.chat__avatar img{width:22px;height:22px}
+.chat__who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.chat__who b{font-weight:600;font-size:.95rem}
+.chat__who small{opacity:.6;font-size:.75rem}
+.chat__body{display:flex;flex-direction:column;gap:8px;padding:16px 14px 18px;font-size:.9rem;line-height:1.45}
+.chat__day{align-self:center;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.8);padding:3px 10px;border-radius:8px}
+.msg{max-width:86%;padding:8px 12px 6px;border-radius:12px;box-shadow:0 1px 1px rgba(20,20,23,.08);color:var(--ink);overflow-wrap:anywhere}
+.msg p{margin:0}
+.msg ul{margin:4px 0 0;padding-left:18px}
+.msg time{display:block;text-align:right;font-size:.68rem;color:var(--muted);margin-top:2px}
+.msg--in{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.msg--out{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px}
+.chat__note{margin:0;padding:10px 16px;font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.7);border-top:1px solid var(--line)}
+.chat__note b{color:var(--ink)}
+.lift__head--chat{align-items:center}
+@media (max-width:900px){.chat{justify-self:stretch;max-width:none}}
+
+/* ---------- serviços por área ---------- */
+.stack--areas .stack__card{min-height:0}
+.assume{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.assume li{position:relative;padding-left:22px;color:var(--graphite);font-size:.95rem}
+.assume li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--orange)}
+.assume__h{margin:20px 0 0;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:900px){.stack--areas .stack__card{position:relative;top:auto!important}}
+
+/* ---------- faixa do raio-X ---------- */
+.band{padding-block:10vh}
+.band__card{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;border-radius:var(--r-lg);padding:clamp(24px,4vw,48px)}
+.band__card .h2{margin-bottom:12px}
+.band__card .lead{margin-bottom:0}
+.band__facts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.band__facts li{display:flex;gap:12px;align-items:baseline;font-size:.95rem;color:var(--graphite)}
+.band__facts b{font-weight:600;color:var(--ink);min-width:2.2em}
+.band__cta{margin-top:20px}
+@media (max-width:900px){.band__card{grid-template-columns:1fr}}
+
+/* ---------- método em 5 passos ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:passo}
+.steps li{background:var(--graphite);border:1.5px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:22px 20px 24px;counter-increment:passo}
+.steps li::before{content:"0" counter(passo);display:block;font-size:.72rem;font-weight:600;letter-spacing:.2em;color:var(--orange);margin-bottom:14px}
+.steps h3{font-size:1.15rem;font-weight:600;margin:0 0 8px;letter-spacing:-.01em;color:var(--paper)}
+.steps p{margin:0;font-size:.92rem;color:rgba(246,246,248,.62)}
+.steps__foot{margin:28px auto 0;max-width:62ch;text-align:center;color:rgba(246,246,248,.62)}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:last-child{grid-column:1/-1}}
+@media (max-width:600px){.steps{grid-template-columns:1fr}}
+
+/* ---------- case da própria operação ---------- */
+.own{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);background:var(--graphite);border:1.5px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:clamp(22px,4vw,44px);margin-bottom:22px;text-align:left}
+.own h3{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:0 0 12px;color:var(--paper)}
+.own p{color:rgba(246,246,248,.7);margin:0 0 14px}
+.own__team{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.own__team li{padding:14px 16px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(246,246,248,.72);font-size:.92rem}
+.own__team b{display:block;color:var(--paper);font-weight:600;margin-bottom:2px}
+.own__nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.own__nums div{padding:14px;border-radius:var(--r-sm);background:rgba(255,106,26,.08);border:1px solid rgba(255,106,26,.22)}
+.own__nums b{display:block;font-size:1.6rem;font-weight:600;color:var(--paper);line-height:1.1}
+.own__nums span{font-size:.8rem;color:rgba(246,246,248,.62)}
+.own__src{font-size:.78rem;color:rgba(246,246,248,.45)!important}
+@media (max-width:900px){.own{grid-template-columns:1fr}}
+
+/* ---------- três caminhos ---------- */
+.paths-sec{padding-block:14vh}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.path{border-radius:var(--r-lg);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column}
+.path__tag{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep);margin:0 0 14px}
+.path h3{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
+.path p{margin:0 0 12px;color:var(--graphite)}
+.path .assume{margin:6px 0 18px}
+.path__price{margin-top:auto!important;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)!important}
+.path__price b{color:var(--ink)}
+@media (max-width:900px){.paths{grid-template-columns:1fr}}
+
+/* ---------- segurança e "o que eu não faço" ---------- */
+.checks{list-style:none;margin:36px auto 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;max-width:900px}
+.checks li{position:relative;padding-left:26px;color:rgba(246,246,248,.72);font-size:.95rem}
+.checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--orange);font-weight:600}
+.nope{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nope li{background:var(--graphite);border:1.5px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:20px 22px}
+.nope b{display:block;color:var(--paper);font-weight:600;font-size:1.05rem;margin-bottom:6px}
+.nope span{color:rgba(246,246,248,.62);font-size:.92rem}
+.nope-sec{padding-top:4vh}
+@media (max-width:900px){.checks,.nope{grid-template-columns:1fr}}
+
+/* ---------- página do raio-X ---------- */
+.rx{position:relative;z-index:1;min-height:100svh;padding:120px 0 80px}
+.rx__wrap{max-width:760px}
+.rx__card{border-radius:var(--r-lg);padding:clamp(20px,4vw,40px)}
+.rx__title{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 0 14px}
+.rx__progress{height:6px;border-radius:99px;background:rgba(20,20,23,.08);overflow:hidden;margin:0 0 22px}
+.rx__progress i{display:block;height:100%;width:0;background:var(--orange);transition:width .4s var(--ease)}
+.rx__count{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.rx fieldset{border:0;margin:0;padding:0;min-width:0}
+.rx legend{font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:600;letter-spacing:-.015em;line-height:1.25;margin:0 0 6px;padding:0}
+.rx__hint{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+.rx__opts{display:grid;gap:10px}
+.rx__opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-sm);background:rgba(255,255,255,.7);border:1.5px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.rx__opt:hover{border-color:rgba(255,106,26,.5)}
+.rx__opt input{margin:3px 0 0;accent-color:var(--orange);flex:none;width:18px;height:18px}
+.rx__opt:has(input:checked){border-color:var(--orange);background:#fff}
+.rx__nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.rx__nav .btn[disabled]{opacity:.4;pointer-events:none}
+.rx__step[hidden],.rx__result[hidden]{display:none}
+.rx__big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.rx__big div{padding:16px;border-radius:var(--r-sm);background:#fff;border:1.5px solid var(--line)}
+.rx__big b{display:block;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.rx__big span{font-size:.8rem;color:var(--muted)}
+.rx__box{padding:16px 18px;border-radius:var(--r-sm);background:rgba(255,255,255,.7);border:1.5px solid var(--line);margin:0 0 14px}
+.rx__box h2{font-size:1.05rem;font-weight:600;margin:0 0 6px}
+.rx__box p{margin:0 0 6px;color:var(--graphite);font-size:.95rem}
+.rx__box p:last-child{margin-bottom:0}
+.rx__formula{font-size:.9rem;overflow-wrap:anywhere}
+.rx__privacy{font-size:.82rem;color:var(--muted);margin:16px 0 0}
+.rx__back{display:inline-block;margin-top:18px;font-size:.9rem;color:var(--muted)}
+@media (max-width:600px){.rx__big{grid-template-columns:1fr}}
