@@ -1,8 +1,12 @@
-/* Seletor das duas abas do site (IA · Performance Marketing). Fica fixo logo abaixo do cabeçalho. */
-.tabs{position:fixed;z-index:19;top:calc(env(safe-area-inset-top,0px) + 86px);left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,20,23,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(20,20,23,.18);font:600 .86rem/1 Poppins,system-ui,sans-serif;max-width:calc(100% - 24px)}
-.tabs a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;color:rgba(246,246,248,.72);text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
+/* Seletor das duas abas do site (IA · Performance Marketing).
+   14/12/2026: saiu de baixo do cabeçalho (cobria títulos ao rolar, ex.: card «Grupo Mão Livre» em #comecar)
+   e foi para a base da tela, centrado, como barra de abas. O espaçador no fim do body garante que o rodapé
+   não fica escondido atrás dele. */
+.tabs{position:fixed;z-index:19;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,20,23,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(20,20,23,.22),0 0 0 1px rgba(255,255,255,.08);font:600 .82rem/1 Poppins,system-ui,sans-serif;max-width:calc(100% - 24px)}
+.tabs a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;color:rgba(246,246,248,.72);text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
 .tabs a:hover{color:#fff}
 .tabs a[aria-current="page"]{background:#FF6A1A;color:#141417}
 .tabs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.tabs--pages{top:calc(env(safe-area-inset-top,0px) + 100px)}
-@media (max-width:520px){.tabs{font-size:.8rem}.tabs a{padding:9px 14px}.tabs--pages{top:calc(env(safe-area-inset-top,0px) + 88px)}}
+body::after{content:"";display:block;height:calc(env(safe-area-inset-bottom,0px) + 72px)}
+/* Celular: vira barra de abas de ponta a ponta, com fundo sólido; o texto passa por baixo da barra, nunca atrás de um botão solto. */
+@media (max-width:520px){.tabs{left:0;right:0;bottom:0;transform:none;max-width:none;justify-content:center;border-radius:0;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(20,20,23,.96);box-shadow:0 -1px 0 rgba(255,255,255,.08),0 -8px 24px rgba(20,20,23,.18);font-size:.78rem}.tabs a{padding:10px 16px}}
